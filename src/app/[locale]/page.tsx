@@ -1,8 +1,11 @@
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
-import { ArrowRight, Compass, MapPin, Snowflake, Sun, Users } from "lucide-react";
+import { ArrowRight, Compass, Snowflake, Sun, Users } from "lucide-react";
 import { getSiteContent } from "@/content";
+import { PhotoCredit } from "@/components/ui/PhotoCredit";
 import { isValidLocale } from "@/lib/i18n";
+import { ROCKIES_PHOTOS } from "@/lib/photos";
 
 const PILLAR_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   winter: Snowflake,
@@ -23,25 +26,50 @@ export default async function HomePage({
 
   const content = getSiteContent(locale);
   const { home, brand } = content;
+  const heroPhoto = ROCKIES_PHOTOS.lakeLouise;
 
   return (
     <div>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#102c22] via-[#174232] to-[#11504b] text-white">
+      <section className="relative isolate flex min-h-[560px] items-center overflow-hidden bg-[#102c22] text-white sm:min-h-[620px] lg:min-h-[680px]">
+        <figure className="absolute inset-0">
+          <Image
+            src={heroPhoto.src}
+            alt={heroPhoto.alt[locale]}
+            fill
+            preload
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+          <figcaption
+            className="absolute"
+            style={{ bottom: "1.25rem", right: "1rem" }}
+          >
+            <PhotoCredit photoId="lakeLouise" />
+          </figcaption>
+        </figure>
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-20"
+          className="pointer-events-none absolute inset-0"
           style={{
             backgroundImage:
-              "radial-gradient(circle at 20% 20%, rgba(255,255,255,0.22), transparent 45%), radial-gradient(circle at 85% 30%, rgba(167,243,208,0.2), transparent 40%)",
+              "linear-gradient(90deg, rgba(7, 25, 17, 0.93) 0%, rgba(7, 25, 17, 0.78) 52%, rgba(7, 25, 17, 0.16) 100%)",
           }}
         />
-        <div className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            backgroundImage:
+              "linear-gradient(0deg, rgba(7, 25, 17, 0.56) 0%, transparent 58%, rgba(7, 25, 17, 0.12) 100%)",
+          }}
+        />
+        <div className="relative mx-auto w-full max-w-6xl px-4 py-20 pb-24 sm:px-6 sm:py-24 sm:pb-28 lg:px-8">
           <div className="max-w-3xl">
-            <p className="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-xs font-medium tracking-wide text-emerald-100">
+            <p className="inline-flex items-center rounded-full border border-white/30 bg-[#102c22] px-3.5 py-1 text-xs font-medium tracking-wide text-emerald-100">
               {home.eyebrow}
             </p>
-            <h1 className="mt-6 text-4xl font-bold tracking-tight sm:text-5xl lg:text-[3.25rem] lg:leading-[1.12]">
+            <h1 className="mt-6 max-w-4xl text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl lg:leading-[1.08]">
               {home.heroTitle}
             </h1>
             <p className="mt-3 text-lg font-medium tracking-wide text-emerald-200 sm:text-xl">
@@ -148,19 +176,37 @@ export default async function HomePage({
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {home.destinations.map((dest) => (
-              <div
-                key={dest.name}
-                className="rounded-2xl border border-[var(--border-subtle)] bg-white p-5 shadow-sm"
-              >
-                <div className="flex items-center gap-2 text-[var(--pine)]">
-                  <MapPin className="h-4 w-4 shrink-0" />
-                  <span className="text-xs font-semibold uppercase tracking-wide">{dest.role}</span>
-                </div>
-                <h3 className="mt-3 text-lg font-semibold text-neutral-900">{dest.name}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-neutral-600">{dest.detail}</p>
-              </div>
-            ))}
+            {home.destinations.map((dest) => {
+              const photo = ROCKIES_PHOTOS[dest.photoId];
+
+              return (
+                <figure
+                  key={dest.name}
+                  className="group overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg"
+                >
+                  <div
+                    className="relative overflow-hidden bg-[var(--muted)]"
+                    style={{ aspectRatio: "4 / 3" }}
+                  >
+                    <Image
+                      src={photo.cardSrc}
+                      alt={photo.alt[locale]}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                      className="object-cover transition duration-700 group-hover:scale-105"
+                    />
+                  </div>
+                  <figcaption className="p-5">
+                    <PhotoCredit photoId={dest.photoId} tone="light" />
+                    <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-[var(--glacier)]">
+                      {dest.role}
+                    </p>
+                    <h3 className="mt-1 text-lg font-semibold text-neutral-900">{dest.name}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-neutral-600">{dest.detail}</p>
+                  </figcaption>
+                </figure>
+              );
+            })}
           </div>
         </div>
       </section>

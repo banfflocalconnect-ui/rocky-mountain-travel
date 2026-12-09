@@ -120,21 +120,25 @@ export const enContent: SiteContent = {
         name: "Calgary",
         role: "Gateway & Arrival Hub",
         detail: "Arrival staging, pre-mountain supply considerations, and smooth transitions west toward the Rockies.",
+        photoId: "calgary",
       },
       {
         name: "Banff",
         role: "Central Mountain Base",
         detail: "Core hub for four-season outdoor activities, gear rental coordination, and day-to-day local support.",
+        photoId: "banff",
       },
       {
         name: "Lake Louise",
         role: "Alpine Ski & Trail Destination",
         detail: "Key destination for winter ski coordination and classic summer alpine hiking routes.",
+        photoId: "lakeLouise",
       },
       {
         name: "Canadian Rockies",
         role: "Extended Mountain Corridor",
         detail: "Seasonal route and activity ideas adapted to weather windows and group goals.",
+        photoId: "moraineLake",
       },
     ],
     privateBanner: {

@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/i18n";
+import type { PhotoId } from "@/lib/photos";
 
 export interface NavItem {
   label: string;
@@ -62,6 +63,7 @@ export interface SiteContent {
       name: string;
       role: string;
       detail: string;
+      photoId: PhotoId;
     }[];
     privateBanner: {
       eyebrow: string;

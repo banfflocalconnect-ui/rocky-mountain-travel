@@ -120,21 +120,25 @@ export const zhContent: SiteContent = {
         name: "Calgary · 卡尔加里",
         role: "入境门户与集散起点",
         detail: "航班抵达衔接、行前补给建议以及进入落基山前的整体行程起承准备。",
+        photoId: "calgary",
       },
       {
         name: "Banff · 班夫镇及周边",
         role: "落基山核心驻地",
         detail: "四季户外体验、装备租赁衔接与日常旅行便利支持的核心服务区域。",
+        photoId: "banff",
       },
       {
         name: "Lake Louise · 露易丝湖",
         role: "高山雪季与湖光徒步腹地",
         detail: "冬季滑雪体验协调与夏季经典高山湖泊徒步规划的重要节点。",
+        photoId: "lakeLouise",
       },
       {
         name: "Canadian Rockies · 落基山沿线",
         role: "跨区延伸探索",
         detail: "结合季节与天气窗口，针对性规划个人、家庭或小团体的延展路线。",
+        photoId: "moraineLake",
       },
     ],
     privateBanner: {
